@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<div id="about" class="page active">
+    <section class="section">
+        <div class="section-header">
+            <h2>About Pet Cartel</h2>
+            <p>Your trusted partner in pet care since 2020</p>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-image">🐾</div>
+            <div>
+                <h3 style="font-size: 2rem; margin-bottom: 1rem; color: var(--primary-orange);">Our Story</h3>
+                <p style="color: #666; line-height: 1.8; margin-bottom: 1.5rem;">
+                    Founded in 2020, Pet Cartel started with a simple mission: to bring professional pet care services right to your doorstep. We understand that your pets are family members, and they deserve nothing but the best.
+                </p>
+                <p style="color: #666; line-height: 1.8; margin-bottom: 1.5rem;">
+                    Today, we've grown into a comprehensive pet care platform offering at-home grooming, training, veterinary consultations, and premium pet products. Our team of certified professionals is passionate about providing exceptional care with love and expertise.
+                </p>
+                <p style="color: #666; line-height: 1.8;">
+                    With thousands of happy pets and satisfied pet parents across India, we continue to innovate and expand our services to meet every need of your beloved companions.
+                </p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Happy Pets</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Expert Professionals</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Cities Covered</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">4.9★</div>
+                <div class="stat-label">Customer Rating</div>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 4rem;">
+            <h2>Why Choose Us?</h2>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">🎓</span>
+                <h3>Certified Professionals</h3>
+                <p>All our groomers, trainers, and pet care specialists are certified and extensively trained to provide the highest quality care.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🏠</span>
+                <h3>Doorstep Convenience</h3>
+                <p>We bring our services to your home, eliminating travel stress for your pets and saving you valuable time.</p>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">💯</span>
+                <h3>100% Quality Guarantee</h3>
+                <p>We use only premium products and follow strict quality standards. Your pet's safety and happiness is our top priority.</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

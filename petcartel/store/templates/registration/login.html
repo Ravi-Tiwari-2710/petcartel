@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Log In{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <h2>Log In to Your Account</h2>
+        <p>Welcome back! Access your personalized pet care dashboard.</p>
+    </div>
+
+    <div class="contact-grid" style="grid-template-columns: 1fr; max-width: 600px; margin: 0 auto;">
+        <div class="contact-form">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Log In</button>
+            </form>
+            <p style="text-align: center; margin-top: 1.5rem;">Don't have an account? <a href="{% url 'signup' %}" style="color: var(--primary-orange); text-decoration: none; font-weight: 600;">Sign Up</a></p>
+        </div>
+    </div>
+</section>
+{% endblock %}

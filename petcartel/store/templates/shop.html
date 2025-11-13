@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Shop{% endblock %}
+
+{% block content %}
+<div id="shop" class="page active">
+    <section class="section">
+        <div class="section-header">
+            <h2>Premium Pet Products</h2>
+            <p>Quality products for every pet's needs</p>
+        </div>
+
+        <div class="category-filter">
+            <form action="{% url 'shop' %}" method="get" class="filter-form" id="product-filter-form">
+                <input type="text" name="q" placeholder="Search products..." value="{{ query|default_if_none:'' }}" class="search-input">
+                <button type="submit" class="search-button">🔍</button>
+                <select name="sort_by" class="sort-dropdown" onchange="this.form.submit()">
+                    <option value="-is_popular" {% if sort_by == '-is_popular' %}selected{% endif %}>Most Popular</option>
+                    <option value="name" {% if sort_by == 'name' %}selected{% endif %}>Name: A-Z</option>
+                    <option value="-name" {% if sort_by == '-name' %}selected{% endif %}>Name: Z-A</option>
+                    <option value="price" {% if sort_by == 'price' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="-price" {% if sort_by == '-price' %}selected{% endif %}>Price: High to Low</option>
+                    <option value="-is_new" {% if sort_by == '-is_new' %}selected{% endif %}>Newest Arrivals</option>
+                </select>
+            </form>
+            <div class="filter-chips-container">
+                <button class="filter-chip {% if not selected_category or selected_category == 'all' %}active{% endif %}" type="submit" name="category" value="all" form="product-filter-form">All Products</button>
+                {% for category_value, category_label in categories %}
+                    <button class="filter-chip {% if selected_category == category_value %}active{% endif %}" type="submit" name="category" value="{{ category_value }}" form="product-filter-form">{{ category_label }}</button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="products-grid" id="products-grid">
+            {% for product in page_obj.object_list %}
+                <div class="product-card" data-category="{{ product.category }}">
+                    <a href="{% url 'product_detail' pk=product.pk %}" class="product-card-link">
+                        {% if product.is_bestseller %}<span class="product-badge">Bestseller</span>{% endif %}
+                        {% if product.is_new %}<span class="product-badge">New</span>{% endif %}
+                        {% if product.is_popular %}<span class="product-badge">Popular</span>{% endif %}
+                        {% if product.is_premium %}<span class="product-badge">Premium</span>{% endif %}
+                        {% if product.is_essential %}<span class="product-badge">Essential</span>{% endif %}
+                        <div class="product-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">{{ product.emoji }}</div>
+                        <div class="product-info">
+                            <div class="product-category">{{ product.get_category_display }}</div>
+                            <h3>{{ product.name }}</h3>
+                            <p>{{ product.description }}</p>
+                            <div class="product-footer">
+                                <div class="product-price"><span class="currency">₹</span>{{ product.price }}</div>
+                                <button class="add-cart-btn" data-product-name="{{ product.name }}" data-price="{{ product.price }}">Add to Cart</button>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {% empty %}
+                <p>No products found.</p>
+            {% endfor %}
+        </div>
+
+        {% if page_obj.has_other_pages %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_category %}&category={{ selected_category }}{% endif %}{% if sort_by %}&sort_by={{ sort_by }}{% endif %}" class="page-link">&laquo; Previous</a>
+            {% endif %}
+
+            {% for i in page_obj.paginator.page_range %}
+                {% if page_obj.number == i %}
+                    <span class="page-link active">{{ i }}</span>
+                {% else %}
+                    <a href="?page={{ i }}{% if query %}&q={{ query }}{% endif %}{% if selected_category %}&category={{ selected_category }}{% endif %}{% if sort_by %}&sort_by={{ sort_by }}{% endif %}" class="page-link">{{ i }}</a>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}{% if selected_category %}&category={{ selected_category }}{% endif %}{% if sort_by %}&sort_by={{ sort_by }}{% endif %}" class="page-link">Next &raquo;</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

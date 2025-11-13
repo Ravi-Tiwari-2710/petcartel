@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Services{% endblock %}
+
+{% block content %}
+<div id="services" class="page active">
+    <section class="section">
+        <div class="section-header">
+            <h2>Our Premium Services</h2>
+            <p>Professional at-home pet care services tailored to your needs</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">✂️</span>
+                <h3>At-Home Pet Grooming</h3>
+                <p>Professional grooming at your convenience. Bathing, trimming, nail care, and styling by certified groomers.</p>
+                <span class="service-price">From ₹599</span>
+                <ul class="service-features">
+                    <li>Certified Groomers</li>
+                    <li>Premium Products</li>
+                    <li>Doorstep Service</li>
+                    <li>Stress-Free Experience</li>
+                </ul>
+                <button class="btn btn-primary" data-service="At-Home Pet Grooming" data-price="599">Book Now</button>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">🎓</span>
+                <h3>Expert Dog Training</h3>
+                <p>Professional training sessions at home for obedience, behavior modification, and skill development.</p>
+                <span class="service-price">₹1,999/month</span>
+                <ul class="service-features">
+                    <li>Certified Trainers</li>
+                    <li>Customized Programs</li>
+                    <li>Positive Reinforcement</li>
+                    <li>Progress Tracking</li>
+                </ul>
+                <button class="btn btn-primary" data-service="Expert Dog Training" data-price="1999">Book Now</button>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">🚶</span>
+                <h3>Dog Walking with Live Tracking</h3>
+                <p>Daily walks with trained professionals. Real-time GPS tracking for peace of mind.</p>
+                <span class="service-price">₹299/walk</span>
+                <ul class="service-features">
+                    <li>Live GPS Tracking</li>
+                    <li>Experienced Walkers</li>
+                    <li>Photo Updates</li>
+                    <li>Flexible Timings</li>
+                </ul>
+                <button class="btn btn-primary" data-service="Dog Walking" data-price="299">Book Now</button>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">🏥</span>
+                <h3>Online Vet Consultation</h3>
+                <p>Talk to certified veterinarians in 10 minutes. Get expert advice from home.</p>
+                <span class="service-price">₹399/session</span>
+                <ul class="service-features">
+                    <li>10 Min Response</li>
+                    <li>Certified Vets</li>
+                    <li>Video Consultation</li>
+                    <li>Prescription & Report</li>
+                </ul>
+                <button class="btn btn-primary" data-service="Online Vet Consultation" data-price="399">Book Now</button>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">🍽️</span>
+                <h3>Pet Nutrition Consultation</h3>
+                <p>Expert nutritionist consultation for optimal diet plans tailored to your pet's needs.</p>
+                <span class="service-price">₹499/call</span>
+                <ul class="service-features">
+                    <li>Diet Planning</li>
+                    <li>Weight Management</li>
+                    <li>Health Assessment</li>
+                    <li>Custom Meal Plans</li>
+                </ul>
+                <button class="btn btn-primary" data-service="Pet Nutrition Consultation" data-price="499">Book Now</button>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">🏠</span>
+                <h3>Pet Sitting & Boarding</h3>
+                <p>Reliable pet care at your home when you're away. Your pet stays comfortable and happy.</p>
+                <span class="service-price">₹899/day</span>
+                <ul class="service-features">
+                    <li>24/7 Care</li>
+                    <li>Regular Updates</li>
+                    <li>Home Comfort</li>
+                    <li>Trained Sitters</li>
+                </ul>
+                <button class="btn btn-primary" data-service="Pet Sitting" data-price="899">Book Now</button>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

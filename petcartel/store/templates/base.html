@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Pet Cartel{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="top-bar">
+            🎉 Get Upto ₹400 OFF on Orders Above ₹1499 | Use Code: CARTEL400
+        </div>
+        <nav class="nav-container">
+            <div class="logo">
+                <img src="{% static 'store/images/logo.jpeg' %}" alt="Pet Cartel Logo" class="navbar-logo">
+            </div>
+
+            <button class="mobile-menu-btn">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}" href="{% url 'index' %}">Home</a></li>
+                <li><a class="nav-link {% if request.resolver_match.url_name == 'services' %}active{% endif %}" href="{% url 'services' %}">Services</a></li>
+                <li><a class="nav-link {% if request.resolver_match.url_name == 'shop' %}active{% endif %}" href="{% url 'shop' %}">Shop</a></li>
+                <li><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About</a></li>
+                <li><a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact</a></li>
+                {% if user.is_authenticated %}
+                    <li class="mobile-menu-auth-item"><a class="nav-link {% if request.resolver_match.url_name == 'logout' %}active{% endif %}" href="{% url 'logout' %}">Logout</a></li>
+                {% else %}
+                    <li class="mobile-menu-auth-item"><a class="nav-link {% if request.resolver_match.url_name == 'login' %}active{% endif %}" href="{% url 'login' %}">Login</a></li>
+                    <li class="mobile-menu-auth-item"><a class="nav-link {% if request.resolver_match.url_name == 'signup' %}active{% endif %}" href="{% url 'signup' %}">Sign Up</a></li>
+                {% endif %}
+            </ul>
+            <div class="nav-actions">
+                {% if user.is_authenticated %}
+                    <button class="btn btn-secondary desktop-auth-btn {% if request.resolver_match.url_name == 'logout' %}active{% endif %}" data-page="logout">Logout</button>
+                {% else %}
+                    <button class="btn btn-secondary desktop-auth-btn {% if request.resolver_match.url_name == 'login' %}active{% endif %}" data-page="login">Login</button>
+                    <button class="btn btn-primary desktop-auth-btn {% if request.resolver_match.url_name == 'signup' %}active{% endif %}" data-page="signup">Sign Up</button>
+                {% endif %}
+                <button class="cart-btn">
+                    🛒 Cart
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About Pet Cartel</h3>
+                <p>Your trusted partner for premium pet care services and products. We bring professional pet care right to your doorstep.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'shop' %}">Shop</a></li>
+                    <li><a href="{% url 'about' %}">About</a></li>
+                    <li><a href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="{% url 'services' %}">Pet Grooming</a></li>
+                    <li><a href="{% url 'services' %}">Dog Training</a></li>
+                    <li><a href="{% url 'services' %}">Dog Walking</a></li>
+                    <li><a href="{% url 'services' %}">Vet Consultation</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>📧 support@petcartel.com</p>
+                <p>📞 +91-98765-43210</p>
+                <p>📍 Ludhiana, Punjab, India</p>
+                <p>⏰ 24/7 Service Available</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Pet Cartel. All Rights Reserved. Made with ❤️ for Pets</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="serviceModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>🎯 Book Your Service</h2>
+            <div class="modal-service">
+                <strong>Service:</strong> <span id="service-name"></span><br>
+                <strong>Price:</strong> ₹<span id="service-price"></span>
+            </div>
+            <p>Ready to book? Our team will contact you shortly to confirm your appointment!</p>
+            <p>📞 Call us at <strong>+91-98765-43210</strong></p>
+            <p>📧 Email: <strong>support@petcartel.com</strong></p>
+            <button class="btn btn-primary">Confirm Booking</button>
+        </div>
+    </div>
+
+    <script src="{% static 'store/js/script.js' %}"></script>
+</body>
+</html>

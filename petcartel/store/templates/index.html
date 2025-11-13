@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div id="home" class="page active">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Professional Pet Care, <span class="highlight">Right at Your Home</span></h1>
+                <p>Expert grooming, training, veterinary care, and premium products delivered to your doorstep. Because your pet deserves the best!</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" data-page="services">Book Services</button>
+                    <button class="btn btn-secondary" data-page="shop">Shop Products</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-illustration">🐕</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Services Preview -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Our Popular Services</h2>
+            <p>Professional at-home pet care services with certified experts</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">✂️</span>
+                <h3>Pet Grooming</h3>
+                <p>Professional grooming at your doorstep with premium products and certified groomers.</p>
+                <span class="service-price">From ₹599</span>
+                <button class="btn btn-primary" data-page="services">View All Services</button>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🚶</span>
+                <h3>Dog Walking</h3>
+                <p>Daily walks with live GPS tracking and experienced professionals.</p>
+                <span class="service-price">₹299/walk</span>
+                <button class="btn btn-primary" data-page="services">View All Services</button>
+            </div>
+            <div class="service-card">
+                <span class="service-icon">🏥</span>
+                <h3>Vet Consultation</h3>
+                <p>Talk to certified vets in 10 minutes from the comfort of your home.</p>
+                <span class="service-price">₹399/session</span>
+                <button class="btn btn-primary" data-page="services">View All Services</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Products Section -->
+    <section class="section" style="background: var(--light-bg);">
+        <div class="section-header">
+            <h2>Our Popular Products</h2>
+            <p>Handpicked bestsellers and customer favorites</p>
+        </div>
+        <div class="products-grid">
+            {% for product in popular_products %}
+                <div class="product-card" data-category="{{ product.category }}">
+                    {% if product.is_bestseller %}<span class="product-badge">Bestseller</span>{% endif %}
+                    {% if product.is_new %}<span class="product-badge">New</span>{% endif %}
+                    {% if product.is_popular %}<span class="product-badge">Popular</span>{% endif %}
+                    {% if product.is_premium %}<span class="product-badge">Premium</span>{% endif %}
+                    {% if product.is_essential %}<span class="product-badge">Essential</span>{% endif %}
+                    <div class="product-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">{{ product.emoji }}</div>
+                    <div class="product-info">
+                        <div class="product-category">{{ product.get_category_display }}</div>
+                        <h3>{{ product.name }}</h3>
+                        <p>{{ product.description }}</p>
+                        <div class="product-footer">
+                            <div class="product-price"><span class="currency">₹</span>{{ product.price }}</div>
+                            <button class="add-cart-btn" data-product-name="{{ product.name }}" data-price="{{ product.price }}">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Offers Section -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Special Offers & Discounts</h2>
+            <p>Don't miss out on our limited-time deals!</p>
+        </div>
+        <div class="offers-grid">
+            <div class="offer-card">
+                <div class="offer-icon">🏷️</div>
+                <h3>Flat ₹200 OFF</h3>
+                <p>On all orders above ₹999. Use code: SAVE200</p>
+                <button class="btn btn-primary" data-page="shop">Shop Now</button>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">📦</div>
+                <h3>Free Delivery</h3>
+                <p>For all first-time users. No minimum order value!</p>
+                <button class="btn btn-secondary" data-page="shop">Learn More</button>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">🎁</div>
+                <h3>Buy 2 Get 1 Free</h3>
+                <p>On selected pet toys. Limited stock available.</p>
+                <button class="btn btn-primary" data-page="shop">View Toys</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" style="background: var(--white);">
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="feature-icon">🚚</div>
+                <h3>Free Delivery</h3>
+                <p>Free shipping on orders above ₹999</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">✓</div>
+                <h3>Quality Assured</h3>
+                <p>100% genuine products</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">🏆</div>
+                <h3>Expert Care</h3>
+                <p>Certified professionals</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">💬</div>
+                <h3>24/7 Support</h3>
+                <p>Always here to help</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+
+
+
+
+
+
+
+
+
+{% endblock %}

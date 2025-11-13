@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<div id="product-detail" class="page active">
+    <section class="section product-detail-section">
+        <div class="product-detail-container">
+            <div class="product-detail-image">
+                <div class="product-image-main" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">{{ product.emoji }}</div>
+                <!-- Could add more images here if product had multiple -->
+            </div>
+            <div class="product-detail-info">
+                <div class="product-category">{{ product.get_category_display }}</div>
+                <h2>{{ product.name }}</h2>
+                
+                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--primary-dark);">Detailed Description</h3>
+                <p class="product-description">{{ product.description }}</p>
+
+                <div class="product-badges">
+                    {% if product.is_bestseller %}<span class="product-badge">Bestseller</span>{% endif %}
+                    {% if product.is_new %}<span class="product-badge">New</span>{% endif %}
+                    {% if product.is_popular %}<span class="product-badge">Popular</span>{% endif %}
+                    {% if product.is_premium %}<span class="product-badge">Premium</span>{% endif %}
+                    {% if product.is_essential %}<span class="product-badge">Essential</span>{% endif %}
+                </div>
+
+                <div class="product-price-detail">
+                    <span class="currency">₹</span>{{ product.price }}
+                </div>
+
+                <div class="product-actions">
+                    <button class="btn btn-primary add-cart-btn" data-product-name="{{ product.name }}" data-price="{{ product.price }}">Add to Cart</button>
+                    <button class="btn btn-secondary">Buy Now</button>
+                </div>
+
+                <div class="product-meta" style="margin-top: 2rem;">
+                    <h3>Product Details</h3>
+                    <ul>
+                        <li><strong>Category:</strong> {{ product.get_category_display }}</li>
+                        <li><strong>Availability:</strong> In Stock</li>
+                        <li><strong>Shipping:</strong> Free delivery on orders above ₹999</li>
+                        <!-- Add more product specific details here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
